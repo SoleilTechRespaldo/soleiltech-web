@@ -12,6 +12,29 @@
 
 ## 2. Estado por sesión (la más reciente arriba)
 
+### Sesión 2026-12-06 — Hardening post-constitución (anti-spam, legal/RUT, datos) · IA: Claude (Clau)
+- **Estado al terminar:** auditoría fresca (seguridad/código/datos/diseño) + **hardening aplicado y
+  verificado** (lint 0, build estático en verde, 15/15 páginas). Cambios:
+  1. **Honeypot anti-spam** `botcheck` de Web3Forms en `contact-form.tsx` (evita spam; la access key
+     es pública por diseño, no es un secreto filtrado).
+  2. **Correo** del sitio → `contacto@soleiltech.cl` en `site-config.ts` (antes quedaba sin commitear).
+  3. **Razón social + RUT** como fuente única en `site-config.ts` (`legalName`, `rut`) y mostrados en
+     `footer.tsx`, `/terminos` y `/privacidad` — ahora que la SpA está constituida (RUT 78.572.637-5).
+  4. **`/privacidad` corregida:** declara **Web3Forms como encargado de tratamiento** (antes decía
+     "no compartimos con terceros", inexacto) — relevante con la Ley 21.719.
+  5. **Doc:** `.env.example` Vercel→Cloudflare.
+- **Diseño:** **sin cambios por decisión del usuario** (ya pulido, Lighthouse 96–100). Se retoma solo
+  cuando se detecte algo concreto de visibilidad/UX.
+- **⚠️ PENDIENTE DE DECISIÓN (seguridad):** `npm audit` marca **1 crítica en `next@16.4.0`** (rango
+  afectado 16.0.0–16.4.4: RCE en Image Optimization/SVG, DoS en Server Actions, fugas de caché, etc.).
+  Fix = subir a **`next@16.5.0`**. **Exposición real baja** porque el sitio es **export estático** en
+  Cloudflare (no hay servidor Next en runtime), pero conviene parchar. **No aplicado**: requiere OK del
+  usuario + revisar breaking changes (ver AGENTS.md del proyecto → leer node_modules/next/dist/docs).
+- **Para la otra IA (Cody):** revisión independiente de (a) formulario/honeypot (¿basta o conviene
+  hCaptcha?) + flujo de datos a Web3Forms; (b) CSP (`public/_headers` ↔ `next.config.ts`, que sigan
+  idénticas y no rompan el POST); (c) redacción legal de `/privacidad` y `/terminos`. Registra aquí y
+  en COORDINACION.md.
+
 ### Sesión 2026-10-20 — Pulido visual + ocultar infraestructura + fix CSP dev · IA: Claude (Clau)
 - **Estado al terminar:** **pulido estético "alto impacto"** aplicado y **propagado a
   TODAS las páginas** (aura ambiental uniforme y fija, sombras + elevación, tiles de
@@ -92,7 +115,8 @@
       `docs/DECISIONES.md` (2026-10-10); runbook en `docs/06-PRODUCCION.md`.
 - [ ] **Despliegue (F18):** crear cuenta Cloudflare + repo GitHub empresa → conectar y
       desplegar (pendiente de autorización G5).
-- [ ] Al tener RUT: mostrar razón social + RUT en footer, `/terminos` y `/privacidad`.
+- [x] ✅ **Razón social + RUT** mostrados en footer, `/terminos` y `/privacidad` (2026-12-06, SpA ya constituida).
+- [ ] **Seguridad:** subir `next@16.4.0 → 16.5.0` (1 crítica en `npm audit`; exposición baja por export estático). Pendiente de OK del usuario.
 - [ ] Reemplazar el estado vacío de `/proyectos` cuando haya proyectos publicables.
 - **Decisiones pendientes del usuario:** autorización de deploy (G5) y su fecha. (Hosting
   ya decidido: Cloudflare Pages.)

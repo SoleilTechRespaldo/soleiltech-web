@@ -58,6 +58,17 @@ export function ContactForm() {
 
   return (
     <form onSubmit={handleSubmit} className="flex flex-col gap-5">
+      {/* Honeypot anti-spam de Web3Forms: oculto para personas; si un bot lo
+          marca, Web3Forms descarta el envío. No se envía si queda sin marcar. */}
+      <input
+        type="checkbox"
+        name="botcheck"
+        className="hidden"
+        style={{ display: "none" }}
+        tabIndex={-1}
+        autoComplete="off"
+        aria-hidden="true"
+      />
       <div className="grid gap-5 sm:grid-cols-2">
         <Field label="Nombre y Apellido" htmlFor="name">
           <input

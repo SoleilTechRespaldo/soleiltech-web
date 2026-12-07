@@ -17,6 +17,10 @@ export default function TerminosPage() {
           aplicaciones y sitios web en Chile.
         </p>
         <p>
+          <strong className="text-foreground">Razón social:</strong>{" "}
+          {siteConfig.legalName}, RUT {siteConfig.rut}.
+        </p>
+        <p>
           <strong className="text-foreground">Alcance del trabajo:</strong>{" "}
           cada proyecto se define en conjunto con el cliente antes de iniciar,
           según los requerimientos, diseño o identidad de marca que indique.

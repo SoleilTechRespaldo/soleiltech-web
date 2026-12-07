@@ -69,10 +69,15 @@ export function Footer() {
         </div>
 
         <div className="mt-10 flex flex-col gap-2 border-t border-border pt-6 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
-          <p>
-            © {year} {siteConfig.name}. Todos los derechos reservados. ·
-            Amanecer o anochecer, seguimos disponibles.
-          </p>
+          <div className="flex flex-col gap-1">
+            <p>
+              © {year} {siteConfig.name}. Todos los derechos reservados. ·
+              Amanecer o anochecer, seguimos disponibles.
+            </p>
+            <p>
+              {siteConfig.legalName} · RUT {siteConfig.rut}
+            </p>
+          </div>
           <div className="flex gap-4">
             <Link href="/terminos" className="hover:text-primary">
               Términos

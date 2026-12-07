@@ -1,10 +1,12 @@
 export const siteConfig = {
   name: "SoleilTech",
+  legalName: "Servicios Informáticos SoleilTech SpA",
+  rut: "78.572.637-5",
   tagline: "Desarrollo de software a medida para empresas chilenas",
   description:
     "Software a medida, apps móviles y sitios web para empresas en Chile, con recomendación profesional en cada proyecto.",
   url: "https://soleiltech.cl",
-  email: "nicolasjerez.soleiltech@gmail.com",
+  email: "contacto@soleiltech.cl",
   whatsapp: "56965085810",
   get whatsappLink() {
     return `https://wa.me/${this.whatsapp}`;

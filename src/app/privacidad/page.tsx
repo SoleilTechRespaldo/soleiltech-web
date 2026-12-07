@@ -16,6 +16,10 @@ export default function PrivacidadPage() {
           que entregas a través del formulario de contacto de este sitio.
         </p>
         <p>
+          <strong className="text-foreground">Responsable:</strong>{" "}
+          {siteConfig.legalName}, RUT {siteConfig.rut}.
+        </p>
+        <p>
           <strong className="text-foreground">Qué recopilamos:</strong>{" "}
           nombre, correo electrónico, teléfono y la descripción del
           requerimiento que ingreses voluntariamente en el formulario de
@@ -24,14 +28,16 @@ export default function PrivacidadPage() {
         <p>
           <strong className="text-foreground">Para qué se usa:</strong>{" "}
           únicamente para responder tu solicitud y coordinar una eventual
-          propuesta de trabajo. No compartimos esta información con
-          terceros ni la usamos con fines distintos.
+          propuesta de trabajo. No vendemos ni compartimos tu información
+          con terceros con fines comerciales, ni la usamos con fines
+          distintos a responder tu solicitud.
         </p>
         <p>
           <strong className="text-foreground">Dónde se envía:</strong> el
-          formulario envía tu solicitud directamente al correo de{" "}
-          {siteConfig.name}. Si prefieres, puedes contactarnos por WhatsApp
-          o correo directamente.
+          formulario entrega tu solicitud mediante el servicio Web3Forms
+          (web3forms.com), que la reenvía al correo de {siteConfig.name}. No
+          se almacena en este sitio. Si prefieres, puedes contactarnos por
+          WhatsApp o correo directamente.
         </p>
         <p>
           <strong className="text-foreground">Tus derechos:</strong> puedes
