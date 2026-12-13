@@ -99,8 +99,9 @@ Estados: ☐ pendiente · 🔄 en desarrollo · ✅ terminado · ➖ no aplica
 - [x] XSS: sin renderizado de contenido de usuario; React escapa por defecto
 - [x] Formulario declara uso de datos y enlaza a `/privacidad`
 - [x] Headers de seguridad + **CSP** (2026-10-10: CSP sin nonces + nosniff, X-Frame-Options DENY, Referrer-Policy, Permissions-Policy, HSTS — en `public/_headers` (Cloudflare) y `next.config.ts` (local); verificados sobre `next start`, sin violaciones de CSP en consola)
-- [x] Dependencias: **Next actualizado a 16.5.1** (+ `eslint-config-next` 16.5.1) el 2026-12-13 → `npm audit --omit=dev` = **0 vulnerabilidades de producción** (resuelve la crítica anterior de `next@16.4.0`, ST-DEP-01). ⚠️ Aplicado en el working tree por trabajo en paralelo; **pendiente de commit**. En la auditoría completa quedan avisos **solo-dev** (chain de eslint), aceptados.
-- [x] Anti-spam del formulario: honeypot `botcheck` de Web3Forms (2026-12-06). ⚠️ Mejora recomendada antes de lanzar: **hCaptcha** (plan gratuito) activado como obligatorio en Web3Forms — el honeypot solo no basta (ST-M-01, pendiente de decisión)
+- [x] Dependencias: **Next actualizado a 16.5.1** (+ `eslint-config-next` 16.5.1) el 2026-12-13 → `npm audit --omit=dev` = **0 vulnerabilidades de producción** (resuelve la crítica anterior de `next@16.4.0`, ST-DEP-01; commit `f226b17`). En la auditoría completa quedan avisos **solo-dev** (chain de eslint), aceptados.
+- [x] Anti-spam del formulario: honeypot `botcheck` + **hCaptcha** (integración gratuita de Web3Forms, render explícito; CSP sincronizada con `*.hcaptcha.com`) implementados el 2026-12-13 (ST-M-01). ⚠️ **Falta activar hCaptcha como "Block Spam" en el panel de Web3Forms** (app.web3forms.com) para que el token se valide del lado servidor.
+- [x] Receptor del formulario: confirmado por Nicolás en el panel de Web3Forms → **Recipient Email `contacto@soleiltech.cl`** (ST-Q-01, 2026-12-13). Nota: el panel tiene activado "Show visitor IP"; la IP del visitante se incluye en las notificaciones.
 - ➖ Hash de contraseñas, JWT/sesiones, roles, IDOR, SQLi — sin auth ni BD en v1
 - ➖ Rate limiting — lo gestiona Web3Forms en su endpoint
 

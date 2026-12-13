@@ -58,11 +58,14 @@ Local: copia `.env.example` a `.env.local` y completa el valor. En el hosting
 1. Crea una cuenta gratis en https://web3forms.com **con el correo que debe
    recibir las solicitudes**. ⚠️ El buzón receptor queda ligado a la cuenta que
    crea la *Access Key*, **no** a `siteConfig.email`: cambiar `siteConfig.email`
-   solo cambia los enlaces visibles del sitio. El correo visible del sitio es hoy
-   `contacto@soleiltech.cl`; **verificar en el panel de Web3Forms a qué buzón llega
-   realmente la key vigente** (pendiente — ver `RESPUESTA-PARA-CODY.md`, ST-Q-01).
+   solo cambia los enlaces visibles del sitio. ✅ Receptor confirmado por Nicolás
+   en el panel de Web3Forms: **`contacto@soleiltech.cl`** (2026-12-13, ST-Q-01).
 2. Copia el "Access Key" y pégalo en `.env.local`.
 3. Al desplegar, agrega la misma variable en el hosting.
+4. **hCaptcha (anti-spam):** ya integrado en el formulario (gratuito, zero-config
+   de Web3Forms). Falta **activarlo como "Block Spam" en el panel de Web3Forms**
+   para que el token se valide del lado servidor. Sitekey opcional por
+   `NEXT_PUBLIC_HCAPTCHA_SITEKEY` (pública; por defecto usa la gratuita documentada).
 
 **Límite conocido:** Web3Forms solo notifica a la casilla del dueño; no envía
 confirmación automática al cliente. Si se necesita correo transaccional,

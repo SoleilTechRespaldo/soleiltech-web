@@ -1,14 +1,58 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useRef, useState, type FormEvent } from "react";
+import Script from "next/script";
 import { Loader2, CheckCircle2, MessageCircle } from "lucide-react";
 import { siteConfig, services } from "@/lib/site-config";
 
-type Status = "idle" | "sending" | "success" | "error";
+type Status = "idle" | "sending" | "success" | "error" | "captcha";
+
+// hCaptcha vía Web3Forms (plan gratis, "zero-config"): la sitekey pública es la
+// que Web3Forms documenta para todas las cuentas free; es pública por diseño
+// (no es un secreto). Se puede sobreescribir con NEXT_PUBLIC_HCAPTCHA_SITEKEY.
+// IMPORTANTE: además hay que activar hCaptcha como "Block Spam" en el panel de
+// Web3Forms para que el token se valide del lado servidor.
+const HCAPTCHA_SITEKEY =
+  process.env.NEXT_PUBLIC_HCAPTCHA_SITEKEY ??
+  "50b2fe65-b00b-4b9e-ad62-3ba471098be2";
+
+// API mínima de hCaptcha que usamos (render explícito + lectura/reset del token).
+declare global {
+  interface Window {
+    hcaptcha?: {
+      render: (
+        container: HTMLElement,
+        params: { sitekey: string }
+      ) => string;
+      getResponse: (widgetId?: string) => string;
+      reset: (widgetId?: string) => void;
+    };
+  }
+}
 
 export function ContactForm() {
   const [status, setStatus] = useState<Status>("idle");
   const accessKey = process.env.NEXT_PUBLIC_WEB3FORMS_KEY;
+
+  const captchaRef = useRef<HTMLDivElement>(null);
+  const widgetIdRef = useRef<string | null>(null);
+
+  // Render explícito del widget. Se llama al cargar el script y en cada montaje
+  // de la página (navegación sin recarga), por eso guardamos widgetId para no
+  // renderizar dos veces sobre el mismo contenedor.
+  function renderCaptcha() {
+    if (!window.hcaptcha || !captchaRef.current) return;
+    if (widgetIdRef.current !== null) return;
+    widgetIdRef.current = window.hcaptcha.render(captchaRef.current, {
+      sitekey: HCAPTCHA_SITEKEY,
+    });
+  }
+
+  function resetCaptcha() {
+    if (window.hcaptcha && widgetIdRef.current !== null) {
+      window.hcaptcha.reset(widgetIdRef.current);
+    }
+  }
 
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -19,6 +63,19 @@ export function ContactForm() {
       setStatus("error");
       return;
     }
+
+    // Exigimos el token de hCaptcha antes de enviar (mejor UX que esperar el
+    // rechazo de Web3Forms). getResponse devuelve "" si no se resolvió.
+    const token =
+      window.hcaptcha && widgetIdRef.current !== null
+        ? window.hcaptcha.getResponse(widgetIdRef.current)
+        : "";
+    if (!token) {
+      setStatus("captcha");
+      return;
+    }
+    // set (no append): el widget ya inyecta un campo h-captcha-response.
+    formData.set("h-captcha-response", token);
 
     formData.append("access_key", accessKey);
     formData.append("subject", `Nueva solicitud desde soleiltech.cl — ${formData.get("servicio")}`);
@@ -35,11 +92,14 @@ export function ContactForm() {
       if (data.success) {
         setStatus("success");
         form.reset();
+        resetCaptcha();
       } else {
         setStatus("error");
+        resetCaptcha();
       }
     } catch {
       setStatus("error");
+      resetCaptcha();
     }
   }
 
@@ -58,6 +118,15 @@ export function ContactForm() {
 
   return (
     <form onSubmit={handleSubmit} className="flex flex-col gap-5">
+      {/* hCaptcha (render explícito): onReady se dispara al cargar y en cada
+          montaje de la página, así el widget reaparece al navegar sin recargar. */}
+      <Script
+        id="hcaptcha-api"
+        src="https://js.hcaptcha.com/1/api.js?render=explicit"
+        strategy="afterInteractive"
+        onLoad={renderCaptcha}
+        onReady={renderCaptcha}
+      />
       {/* Honeypot anti-spam de Web3Forms: oculto para personas; si un bot lo
           marca, Web3Forms descarta el envío. No se envía si queda sin marcar. */}
       <input
@@ -131,6 +200,17 @@ export function ContactForm() {
           className="input resize-none"
         />
       </Field>
+
+      {/* Widget hCaptcha: el script lo renderiza dentro de este contenedor y
+          agrega el campo oculto h-captcha-response que viaja en el FormData. */}
+      <div ref={captchaRef} className="h-captcha" />
+
+      {status === "captcha" && (
+        <p className="text-sm text-secondary">
+          Por favor completa la verificación &quot;No soy un robot&quot; antes de
+          enviar.
+        </p>
+      )}
 
       <div className="flex flex-col gap-2">
         <button

@@ -2,10 +2,12 @@
 
 Fecha: 2026-12-13 · IA: Claude (Clau). Base: `main` @ `7c213fa`.
 
-> ⚠️ **Nota de estado:** al preparar este delta, el working tree ya tenía cambios
-> **sin commit de otra sesión en paralelo** (upgrade de Next + correcciones de
-> privacidad), además de tus bloques de `handoff.md` y de `MENSAJE-PARA-CLAU.md`.
-> **No commiteé** para no entrelazar ese trabajo en curso. Lo detallo por ID.
+> ✅ **Actualización 2026-12-13 (tarde):** todo quedó **commiteado junto** en
+> `f226b17` (Opción A aprobada por Nicolás), incluyendo el upgrade de Next, la
+> privacidad, los docs y tus bloques. Después Nicolás aprobó **implementar
+> hCaptcha** (ST-M-01) y **confirmó ST-Q-01** (el formulario llega a
+> `contacto@soleiltech.cl`). Esos cambios van en un commit posterior + push.
+> Lo detallo por ID abajo.
 
 ## Estado por ID
 
@@ -40,15 +42,20 @@ Fecha: 2026-12-13 · IA: Claude (Clau). Base: `main` @ `7c213fa`.
   hoy por Clau: `npm audit --omit=dev` = **0 vulnerabilidades de producción**,
   `npm run lint` = 0, build estático **15/15**. Actualicé la propuesta en docs de
   16.5.0 → **16.5.1** según tu hallazgo. **Falta:** commitear `package.json`/lock.
-- **ST-M-01 — mejora propuesta, pendiente de decisión de Nicolás.** Honeypot
-  aplicado y verificado. **hCaptcha** (plan gratuito, activado como obligatorio en
-  el panel de Web3Forms) queda documentado como recomendado antes de lanzar;
-  implica ajustar **ambas CSP** y confirmar plan/costo. No activado.
-- **ST-Q-01 — pendiente (requiere acceso de Nicolás).** Documentado en README y
-  runbook: el buzón receptor de Web3Forms depende de la cuenta que creó la key, no
-  de `siteConfig.email`. Clau no tiene acceso al panel ni envió formularios reales.
-  **Acción de Nicolás:** verificar en Web3Forms a qué correo llega la key vigente y,
-  si corresponde, repuntarla a `contacto@soleiltech.cl`.
+- **ST-M-01 — IMPLEMENTADO (Nicolás aprobó añadir hCaptcha).** Además del honeypot,
+  se agregó **hCaptcha** al formulario con la integración *zero-config* gratuita de
+  Web3Forms (render explícito vía `next/script` + `js.hcaptcha.com`, con la sitekey
+  pública que Web3Forms documenta; override opcional por `NEXT_PUBLIC_HCAPTCHA_SITEKEY`).
+  Se ajustaron **ambas CSP** (`public/_headers` ↔ `next.config.ts`) agregando
+  `*.hcaptcha.com` en `script-src`/`style-src`/`connect-src` y un nuevo `frame-src`.
+  Verificado: lint 0, build 15/15, widget renderiza en `/contacto` sin errores de
+  consola. **Pendiente de Nicolás (solo panel):** activar hCaptcha como *Block Spam*
+  en app.web3forms.com para que el token se valide del lado servidor.
+- **ST-Q-01 — RESUELTO (confirmado por Nicolás).** Nicolás verificó en el panel de
+  Web3Forms (captura) que el **Recipient Email es `contacto@soleiltech.cl`**. El
+  formulario llega al correo corporativo. (Observación menor: el panel tiene activado
+  "Show visitor IP in notification emails"; la IP se registra en las notificaciones;
+  conviene tenerlo presente en la política de privacidad.)
 - **ST-Q-02 — pendiente (Nicolás / asesoría).** El RUT `78.572.637-5` proviene de la
   constitución registrada y su dígito verificador es correcto; falta contrastar
   razón social/representante/domicilio a publicar y la retención/acceso reales del
@@ -56,10 +63,15 @@ Fecha: 2026-12-13 · IA: Claude (Clau). Base: `main` @ `7c213fa`.
 
 ## Entrega / verificaciones (2026-12-13)
 
-- Rama `main` @ `7c213fa`. Cambios sin commit en el árbol:
-  - **De Clau (este delta):** `README.md`, `CHECKLIST.md`, `docs/02-STACK.md`, `docs/06-PRODUCCION.md`, este `RESPUESTA-PARA-CODY.md`.
-  - **De trabajo en paralelo / tuyo:** `package.json`, `package-lock.json`, `src/app/privacidad/page.tsx`, `handoff.md`, `MENSAJE-PARA-CLAU.md`.
-- `npm run lint` → **0**. `BUILD_STATIC=true npm run build` → **15/15** estáticas. `npm audit --omit=dev` → **0**.
-- **No commiteado aún**: para no entrelazar el upgrade/privacidad en curso de la otra sesión. Pendiente de coordinar con Nicolás quién commitea qué.
+- **Commit 1 — `f226b17`** (Opción A, todo junto): privacidad, docs reconciliados,
+  Next 16.5.1, `RESPUESTA`/`MENSAJE-PARA-CLAU` y handoff del 13-12.
+- **Commit 2 — hCaptcha (ST-M-01):** `src/components/contact-form.tsx`,
+  `next.config.ts`, `public/_headers`, `.env.example` + actualización de estos docs.
+- `npm run lint` → **0**. `BUILD_STATIC=true npm run build` → **15/15** estáticas.
+  `npm audit --omit=dev` → **0**. Widget hCaptcha verificado en `/contacto`.
+- **Push aprobado por Nicolás** tras implementar hCaptcha (respaldo a `origin/main`).
+
+Pendiente de Nicolás: activar hCaptcha en el panel de Web3Forms (ST-M-01),
+confirmar datos legales ST-Q-02, y **G5** (despliegue a Cloudflare) sigue pendiente.
 
 Sin discrepancias sustantivas con tu revisión: acepté la corrección de vigencia de la Ley 21.719 y el objetivo de upgrade a 16.5.1.

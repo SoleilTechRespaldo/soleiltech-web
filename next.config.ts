@@ -13,7 +13,8 @@ const isDev = process.env.NODE_ENV === "development";
 
 // CSP sin nonces, apta para estático/SSG (ver references/lecciones-aprendidas →
 // Web de ventas). Permite: self; estilos/scripts inline (Next/Tailwind/next-themes);
-// imágenes data: (ruido de fondo); y el POST del formulario a Web3Forms.
+// imágenes data: (ruido de fondo); el POST del formulario a Web3Forms; y el
+// widget hCaptcha (script/estilos/iframe/XHR hacia *.hcaptcha.com).
 // MANTENER EN SINCRONÍA con `public/_headers` (ese es el que rige en Cloudflare).
 const CSP = [
   "default-src 'self'",
@@ -22,9 +23,10 @@ const CSP = [
   "frame-ancestors 'none'",
   "img-src 'self' data:",
   "font-src 'self'",
-  "style-src 'self' 'unsafe-inline'",
-  "script-src 'self' 'unsafe-inline'",
-  "connect-src 'self' https://api.web3forms.com",
+  "style-src 'self' 'unsafe-inline' https://hcaptcha.com https://*.hcaptcha.com",
+  "script-src 'self' 'unsafe-inline' https://hcaptcha.com https://*.hcaptcha.com",
+  "frame-src https://hcaptcha.com https://*.hcaptcha.com",
+  "connect-src 'self' https://api.web3forms.com https://hcaptcha.com https://*.hcaptcha.com",
   "form-action 'self' https://api.web3forms.com",
   "upgrade-insecure-requests",
 ].join("; ");

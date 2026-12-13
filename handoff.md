@@ -12,6 +12,17 @@
 
 ## 2. Estado por sesión (la más reciente arriba)
 
+### Sesión 2026-12-13 (tarde) — hCaptcha + confirmación receptor + push · IA: Claude (Clau)
+
+- **Objetivo y criterios de aceptación:** cerrar las decisiones que quedaban de Nicolás tras `f226b17`: (1) ST-Q-01 confirmado con captura del panel de Web3Forms; (2) ST-M-01 implementar hCaptcha; (3) ST-Q-02 pospuesto; luego **push** aprobado.
+- **Recomendación (§4):** Ejecuta **Clau** (integración hCaptcha + CSP); verifica **Cody** (que ambas CSP sigan idénticas y que el widget/token no rompa el export estático). Riesgo bajo, cambio acotado.
+- **Rama, commit y cambios:** `main`. Commit 1 previo = `f226b17` (todo junto, Opción A). Commit 2 de esta tarea = hCaptcha: `src/components/contact-form.tsx` (render explícito vía `next/script`, `getResponse`/`reset`, estado `captcha`), `next.config.ts` + `public/_headers` (CSP: `*.hcaptcha.com` en script/style/connect + nuevo `frame-src`), `.env.example` (`NEXT_PUBLIC_HCAPTCHA_SITEKEY` opcional), y docs (`README`, `CHECKLIST`, `RESPUESTA-PARA-CODY`, este bloque). **Pusheado a `origin/main`** (aprobado por Nicolás).
+- **Integración hCaptcha:** zero-config gratuita de Web3Forms (sitekey pública documentada `50b2fe65-…` como default, override por env). El widget inyecta `h-captcha-response`; se envía por `FormData` con `set()`. Honeypot `botcheck` se mantiene como capa extra.
+- **Verificaciones:** `npm run lint` = 0; `BUILD_STATIC=true npm run build` = 15/15 (TypeScript OK con el tipo global `window.hcaptcha`); widget renderiza en `/contacto` sin errores de consola (en localhost sale el aviso normal "localhost detected"). No se envió ningún formulario real.
+- **Hallazgos / estado:** ST-Q-01 **resuelto** (receptor = `contacto@soleiltech.cl`; nota: el panel muestra IP del visitante en las notificaciones). ST-M-01 **implementado en código**; falta solo activar hCaptcha como *Block Spam* en app.web3forms.com. ST-Q-02 **pospuesto** por Nicolás (ver lista de datos a confirmar en §Decisiones).
+- **Para la otra IA (Cody):** revalidar el commit de hCaptcha sobre `origin/main`: CSP idénticas entre ambos archivos, `frame-src` nuevo correcto, y que el token viaje bien a Web3Forms. Lo demás de `f226b17` ya estaba listo para tu revalidación por ID.
+- **Decisiones pendientes de Nicolás:** (a) activar hCaptcha en el panel de Web3Forms; (b) **ST-Q-02** — confirmar para la política/formalización: **razón social exacta** a publicar, **representante legal**, **domicilio** de la empresa, y **plazo de conservación** de los datos del formulario (y si se menciona la IP que registra Web3Forms); (c) **G5** (despliegue a Cloudflare) sigue pendiente.
+
 ### Sesión 2026-12-13 — Correcciones de la revisión de Cody (continuidad Clau) · IA: Claude (Clau)
 
 - **Objetivo y criterios de aceptación:** implementar por continuidad las correcciones de la revisión cruzada de Cody del 10-12 (ST-PRIV-01/02, ST-DOC-01, ST-DEP-01), dejar propuesta ST-M-01 y registrar ST-Q-01/02; responder por ID en `RESPUESTA-PARA-CODY.md` con un delta estable para revalidación focalizada. Cerrado con árbol verde (lint/build/audit) y documentado.
