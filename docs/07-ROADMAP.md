@@ -34,10 +34,28 @@ Objetivo: dejar LumenStock 100% listo para vender (todo menos el cobro real).
 - [ ] **A6. Flujo de compra en modo prueba** — elegir pasarela (Flow, Webpay/Transbank, Mercado Pago, Khipu…) y dejar el flujo armado en **sandbox** (sin cobrar de verdad todavía).
 - [ ] **A7. Fase 2 de LumenStock** — definir alcance de lo que viene después del lanzamiento inicial (se puede dejar documentado y no necesariamente terminado antes de vender).
 
-## Fase B — Segundo producto vendible (en paralelo o después de A)
+## Fase B — Segundo producto vendible: LANZAR uno que YA EXISTE (no inventar)
 
-- [ ] **B1. Brainstorm + validación** de una segunda idea de producto para vender.
-- [ ] **B2. Alcance mínimo** — al menos landing/sección + definición. No es obligatorio terminarlo antes de vender LumenStock; puede ir detrás.
+> Hallazgo (2026-12-13, Clau): hay ~12 proyectos en `Trabajo/Proyectos` + `Trabajo/Empresa`,
+> **varios casi terminados pero sin lanzar** (ver `ANALISIS-PROYECTOS-CODY.md`, 2026-10-01).
+> El cuello de botella no es falta de ideas, es **falta de lanzamientos**. Regla:
+> **antes de empezar algo nuevo, terminar y lanzar uno de los que ya están al 80–90 %.**
+
+Candidatos ya avanzados a elegir como "segundo producto" (confirmar estado actual):
+- **CondoApp** (gestión de condominios · Flutter + Supabase) — producto amplio, publicación previa documentada; falta conciliar y cerrar seguridad/integraciones.
+- **Centinela/Sentinel** (apoyo BIE Cruz Roja · Vue/Quasar + Hono) — E1/E2 completas; falta producción.
+- **Jerez Propiedades** (catálogo inmobiliario · Hono + Turso + R2) — backend/panel listos; falta integración real.
+- **MaterialPro** (cubicación/presupuestos construcción · Next + Supabase) — **ya cubre "cotizaciones"**; falta checklist/handoff/repo (prioridad: inventariarlo).
+- **Mejorador de fotos** (restauración local · React/Fastify) — v0.8 usable; falta distribución.
+
+- [ ] **B1. Elegir UNO** de los de arriba como segundo producto a lanzar.
+- [ ] **B2. Conciliar** su handoff/checklist/código y cerrar lo mínimo para vender.
+
+### Ideas NUEVAS evaluadas (para más adelante, no ahora)
+- **Reservas/citas (SaaS mensual):** técnica y económicamente **viable y barato** — Cloudflare (gratis generoso) + subdominio de `soleiltech.cl` (sin gastar en dominios) ✓. ⚠️ **Base de datos:** Turso anunció que **se une a Supabase** → su futuro/precio puede cambiar; evaluar usar **Supabase** (que ya usan en CondoApp/MaterialPro) o vigilar la migración. ⚠️ Mercado con competencia (Agendapro, Reservo…): validar diferenciación/demanda antes de construir.
+- **Punto de venta (POS):** descartado como "nuevo" → **ya ES LumenStock.**
+- **Módulo cotizaciones/ventas:** se solapa con LumenStock y con **MaterialPro**; no hace falta uno nuevo.
+- **Comparador tipo SoloTodo (scraping):** ⚠️ **zona legal gris.** Scrapear datos públicos no es automáticamente ilegal, pero puede chocar con Términos de los sitios, ley de datos personales (si hay datos personales), derechos sobre bases de datos y competencia desleal. **No construir sin asesoría legal** y preferir APIs oficiales/afiliados. No encaja con la regla "terminar lo existente primero".
 
 ## Fase C — Revisión y corrección de ambos sitios/secciones (antes de desplegar)
 
@@ -59,6 +77,42 @@ Objetivo: dejar LumenStock 100% listo para vender (todo menos el cobro real).
 - [ ] **E2. Conectar el pago real**, hacer una **compra de prueba real** y emitir una **primera factura de prueba**.
 - [ ] **E3. Cerrar la Política de Privacidad / Términos** con los **datos legales finales** (razón social, representante, domicilio, plazo de conservación). *(= "punto 1" que Nicolás pospuso hasta tener facturación viva)*
 - [ ] **E4. ¡Vender!**
+
+## Fase F — Panel de control interno (Etapa 2, DESPUÉS de lanzar)
+
+> Esto responde la idea de Nicolás de "un solo lugar para monitorear todo". **Ya está
+> especificado**: `Empresa/SoleilTech-Panel-Spec.md`. Cubre exactamente lo pedido:
+> estado de cada app, SSL con alerta de expiración, uptime, tamaño de BD por cliente,
+> logs, alertas de seguridad/secretos, recordatorios de pago/subir de plan, feedback,
+> login staff-only con 2FA, y telemetría que envía **solo metadatos** (nunca los datos
+> del negocio del cliente). Está pensado como **Etapa 2** (tras lanzar LumenStock).
+
+- [ ] **F0 (barato, AHORA):** dejar en LumenStock los "ganchos" apagados (endpoint
+  configurable para heartbeat/feedback/export de logs). Barato ahora, conectar después.
+- [ ] **F1 (MVP del panel, Etapa 2):** registro manual de apps/clientes + monitor de
+  SSL + pings de uptime + feedback/logs. (El MVP se puede apoyar en herramientas
+  gratis existentes — uptime monitor, analítica de Cloudflare — antes de construir.)
+- [ ] **F2–F3:** telemetría automática, alertas por correo, cobro automático.
+
+> ⚠️ **Seguridad del panel:** guardará datos sensibles y sería accesible desde
+> cualquier PC → es un blanco de alto valor. Diseñar con cuidado: 2FA, **no** guardar
+> secretos en crudo, usar estados de solo-lectura donde se pueda, auditoría. No
+> adelantar su construcción mientras no esté lanzado LumenStock (contradiría la regla
+> de "terminar lo existente primero").
+
+---
+
+## Recomendación de pasarela de pago (criterio: menor costo) — ref. 2026
+
+> Las cifras varían por plan/rubro/volumen; **confirmar con cada proveedor**.
+
+- **Si se acepta pago por transferencia → Khipu** es la más barata (~0,69–0,82 % + IVA,
+  sin cuota mensual). Ideal para "menor comisión/mantención". Limitación: sin tarjeta/cuotas.
+- **Si se necesita tarjeta → Klap/Webpay** (~2,3–3,0 %) salen mejor que Mercado Pago
+  (~3,2–4,0 % + fijo + abono a 14 días).
+- **Si el producto es suscripción mensual automática → Flow** (soporta cobro recurrente
+  nativo) o Mercado Pago; sopesar su comisión mensual.
+- Casi ninguna cobra mantención fija → el costo es por transacción (bueno para empezar).
 
 ---
 
