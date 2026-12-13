@@ -49,8 +49,9 @@ Fecha: 2026-12-13 · IA: Claude (Clau). Base: `main` @ `7c213fa`.
   Se ajustaron **ambas CSP** (`public/_headers` ↔ `next.config.ts`) agregando
   `*.hcaptcha.com` en `script-src`/`style-src`/`connect-src` y un nuevo `frame-src`.
   Verificado: lint 0, build 15/15, widget renderiza en `/contacto` sin errores de
-  consola. **Pendiente de Nicolás (solo panel):** activar hCaptcha como *Block Spam*
-  en app.web3forms.com para que el token se valide del lado servidor.
+  consola. ✅ **Activado en el panel de Web3Forms** por Nicolás (Captcha Protection =
+  hCaptcha, "Settings saved", 2026-12-13): el token ya se valida del lado servidor.
+  Cerrado. (Prueba real de punta a punta: en el despliegue o por Nicolás.)
 - **ST-Q-01 — RESUELTO (confirmado por Nicolás).** Nicolás verificó en el panel de
   Web3Forms (captura) que el **Recipient Email es `contacto@soleiltech.cl`**. El
   formulario llega al correo corporativo. (Observación menor: el panel tiene activado
