@@ -48,8 +48,29 @@ Candidatos ya avanzados a elegir como "segundo producto" (confirmar estado actua
 - **MaterialPro** (cubicación/presupuestos construcción · Next + Supabase) — **ya cubre "cotizaciones"**; falta checklist/handoff/repo (prioridad: inventariarlo).
 - **Mejorador de fotos** (restauración local · React/Fastify) — v0.8 usable; falta distribución.
 
-- [ ] **B1. Elegir UNO** de los de arriba como segundo producto a lanzar.
-- [ ] **B2. Conciliar** su handoff/checklist/código y cerrar lo mínimo para vender.
+### Evaluación de candidatos (Clau, 2026-12-13 — pendiente contraste de Cody)
+
+| Candidato | Cercanía a lanzar | ¿Producto vendible recurrente? | Mantención | Bloqueante principal |
+|---|---|---|---|---|
+| **CondoApp** | ~80 % (12/15 func.) | **Sí** (SaaS condominios, Webpay ya integrado) | Alta | 3 funciones + seguridad (buckets privados, CORS) + G5 |
+| **Jerez Propiedades** | **Código listo** (falta cablear) | No (es sitio de cliente/servicio) | Baja | Conectar Turso/R2/Cloudflare + datos del cliente |
+| **Centinela** | Funcional, en producción pausada | **No** (Cruz Roja, sin fin comercial) | Media | Seguridad; además ya está activo con Cody |
+| **Mejorador de fotos** | v0.8 usable | No tal cual (local gratis, sin cobro) | Baja | No tiene vía de monetización definida |
+| **MaterialPro** | Desconocido (sin git/handoff) | Posible (cubicación construcción) | ? | Inventariar antes de evaluar |
+
+**Recomendación de Clau (§4):**
+- **Como segundo PRODUCTO para vender (tipo LumenStock, recurrente) → CondoApp.** Es el
+  único con potencial SaaS real y ya está al ~80 %. Esfuerzo: cerrar 3 funciones +
+  arreglos de seguridad (buckets privados + URLs firmadas, CORS) y pasar G5.
+- **Si lo que se busca es un lanzamiento RÁPIDO (caja/impulso) → Jerez Propiedades.**
+  El código está listo; solo falta conectar servicios y datos del cliente. Pero es un
+  **sitio de cliente (servicio)**, no un producto recurrente.
+- **Descartar por ahora:** Centinela (no comercial, ya activo), Mejorador de fotos (sin
+  monetización). **MaterialPro:** inventariar antes de decidir.
+
+- [ ] **B1. Decisión de Nicolás:** ¿segundo *producto recurrente* (CondoApp) o *ship rápido* (Jerez)?
+- [ ] **B2. Contraste de Cody** (tiene contexto de cartera) y reconciliación.
+- [ ] **B3. Conciliar** handoff/checklist/código del elegido y cerrar lo mínimo para lanzar.
 
 ### Ideas NUEVAS evaluadas (para más adelante, no ahora)
 - **Reservas/citas (SaaS mensual):** técnica y económicamente **viable y barato** — Cloudflare (gratis generoso) + subdominio de `soleiltech.cl` (sin gastar en dominios) ✓. ⚠️ **Base de datos:** Turso anunció que **se une a Supabase** → su futuro/precio puede cambiar; evaluar usar **Supabase** (que ya usan en CondoApp/MaterialPro) o vigilar la migración. ⚠️ Mercado con competencia (Agendapro, Reservo…): validar diferenciación/demanda antes de construir.

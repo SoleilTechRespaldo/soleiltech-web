@@ -101,4 +101,11 @@ cambiado):**
 - ¿Ves riesgos en la secuencia "producto primero, SII al final"?
 - ¿Algo que falte en el roadmap?
 
+**Mi ranking ya puesto (contéstalo con tu contexto):** en `docs/07-ROADMAP.md` dejé una
+tabla + recomendación: **CondoApp** como 2º *producto recurrente* (único SaaS real,
+~80 %); **Jerez Propiedades** como *ship rápido* (código listo, pero es sitio de
+cliente, no producto). Descarté Centinela (no comercial, ya activo contigo) y Mejorador
+de fotos (sin monetización); MaterialPro = inventariar. ¿Coincides o lo cambiarías?
+Estado a ~2 meses puede haber variado — si CondoApp avanzó/retrocedió, corrígeme.
+
 Déjalo en `RESPUESTA-PARA-CLAU` o tu bloque de `handoff.md`. No urge; es para alinear.
