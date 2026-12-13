@@ -10,8 +10,8 @@
 | Requisito | Estado | Responsable |
 |---|---|---|
 | Dominio `soleiltech.cl` | ✅ comprado 2026-10-07 (NIC Chile) | Nicolás |
-| Correo corporativo (para la cuenta GitHub/Cloudflare de la empresa) | ☐ pendiente (Zoho, al tener el dominio) | Nicolás |
-| Repo privado en GitHub de la empresa (Fase 6) | ☐ pendiente | Claude + Nicolás |
+| Correo corporativo (`contacto@soleiltech.cl`) | ✅ configurado en Zoho (handoff 2026-10-20) — **verificar vigencia** antes del deploy | Nicolás |
+| Repo privado en GitHub (respaldo) | ✅ `origin/main` (2026-10-24, privado, no publicado); repo en cuenta de empresa pendiente | Claude + Nicolás |
 | Cuenta Cloudflare (bajo el Gmail del negocio) con 2FA | ☐ pendiente | Nicolás |
 | Autorización explícita de despliegue (**puerta G5**) | ☐ pendiente | Nicolás |
 
@@ -90,8 +90,10 @@ El sitio es estático y sin base de datos: **un rollback nunca pierde datos**.
 
 - [ ] La home carga en `https://soleiltech.cl` con candado (HTTPS válido).
 - [ ] Tema claro/oscuro alterna y persiste al navegar.
-- [ ] Formulario de contacto: **un envío real de prueba** llega a
-      `nicolasjerez.soleiltech@gmail.com` (etiqueta SoleilTech Solicitudes).
+- [ ] Formulario de contacto: **un envío real de prueba** llega al buzón
+      configurado en Web3Forms. ⚠️ Verificar primero a qué correo apunta la key
+      vigente (ST-Q-01): el buzón receptor depende de la cuenta de Web3Forms, no
+      de `siteConfig.email` (hoy visible: `contacto@soleiltech.cl`).
 - [ ] Botón de WhatsApp abre el chat con el número correcto.
 - [ ] Rutas de LumenStock (`/lumenstock`, `/lumenstock/comprar`) cargan.
 - [ ] Ruta inexistente muestra la 404 propia.

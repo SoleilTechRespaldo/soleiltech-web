@@ -8,13 +8,13 @@
 
 | Capa | Tecnología | Versión exacta |
 |---|---|---|
-| Framework web | Next.js (App Router) | 16.2.10 |
+| Framework web | Next.js (App Router) | 16.5.1 |
 | UI | React / React DOM | 19.2.4 |
 | Lenguaje | TypeScript | 5.9.3 |
 | Estilos | Tailwind CSS (v4, vía PostCSS) | 4.3.2 (`@tailwindcss/postcss` 4.3.2) |
 | Tema claro/oscuro | next-themes | 0.4.6 |
 | Iconos | lucide-react | 1.23.0 |
-| Linting | ESLint + eslint-config-next | 9.39.4 / 16.2.10 |
+| Linting | ESLint + eslint-config-next | 9.39.4 / 16.5.1 |
 | Runtime local | Node.js | 24.18.0 |
 | Gestor de paquetes | npm (con `package-lock.json`) | — |
 | Fuentes | Google Fonts vía `next/font`: Manrope (sans) + Calistoga (display) | — |
@@ -23,6 +23,12 @@
 diferir de lo conocido. Antes de escribir código nuevo, consultar
 `node_modules/next/dist/docs/` y los tipos instalados (p. ej.
 `node_modules/next/dist/lib/metadata/types/`).
+
+✅ **Seguridad de dependencias (2026-12-13):** `next` y `eslint-config-next`
+subidos de 16.4.0 a **16.5.1** → `npm audit --omit=dev` = **0 vulnerabilidades de
+producción** (resuelve la crítica anterior, ST-DEP-01). Se conserva `--webpack` y
+el export estático. ⚠️ Cambio aplicado en el working tree por trabajo en paralelo,
+**pendiente de commit**. En auditoría completa quedan avisos solo-dev (eslint).
 
 ## Por qué este stack
 

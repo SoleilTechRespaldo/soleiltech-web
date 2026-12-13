@@ -1,10 +1,11 @@
 # SoleilTech — sitio web
 
 Sitio de ventas de SoleilTech: desarrollo de software a medida, apps móviles y
-sitios web para pymes chilenas; instalación de redes/cámaras/infraestructura
-TI anunciada como "próximamente".
+sitios web para pymes chilenas. La línea de redes/cámaras/infraestructura TI está
+**oculta/parqueada** en el sitio (en `site-config.ts` como `futureServices`), no
+anunciada; se reactiva cuando se inicie esa línea de trabajo.
 
-**Stack:** Next.js 16.2.10 (App Router) · React 19.2.4 · TypeScript 5.9.3 ·
+**Stack:** Next.js 16.5.1 (App Router) · React 19.2.4 · TypeScript 5.9.3 ·
 Tailwind CSS 4.3.2 · next-themes (tema claro/oscuro) · lucide-react.
 
 ## Estado y metodología
@@ -55,8 +56,11 @@ Local: copia `.env.example` a `.env.local` y completa el valor. En el hosting
 ### Formulario de contacto (obligatorio antes de lanzar)
 
 1. Crea una cuenta gratis en https://web3forms.com **con el correo que debe
-   recibir las solicitudes** (hoy: `nicolasjerez.soleiltech@gmail.com`, definido en
-   `src/lib/site-config.ts`).
+   recibir las solicitudes**. ⚠️ El buzón receptor queda ligado a la cuenta que
+   crea la *Access Key*, **no** a `siteConfig.email`: cambiar `siteConfig.email`
+   solo cambia los enlaces visibles del sitio. El correo visible del sitio es hoy
+   `contacto@soleiltech.cl`; **verificar en el panel de Web3Forms a qué buzón llega
+   realmente la key vigente** (pendiente — ver `RESPUESTA-PARA-CODY.md`, ST-Q-01).
 2. Copia el "Access Key" y pégalo en `.env.local`.
 3. Al desplegar, agrega la misma variable en el hosting.
 
@@ -72,11 +76,9 @@ WhatsApp directamente — la venta no se pierde por un problema técnico.
 Lista completa y al día en **[CHECKLIST.md → Próximos pasos](CHECKLIST.md)**. Resumen:
 
 - Access Key de Web3Forms (ver arriba).
-- **Dominio propio:** comprar `soleiltech.cl` en [NIC Chile](https://www.nic.cl) y
-  actualizar DNS; `siteConfig.url` ya apunta a ese dominio.
+- **Dominio propio:** `soleiltech.cl` ✅ comprado en [NIC Chile](https://www.nic.cl)
+  (2026-10-07); falta configurar DNS al desplegar. `siteConfig.url` ya apunta a él.
 - **`/proyectos`:** reemplazar el estado vacío por proyectos reales.
-- **`/preview`:** propuestas de diseño internas (excluidas de robots.txt) —
-  decidir si se integran o se eliminan.
 - **Datos de contacto:** todo se edita en `src/lib/site-config.ts` (correo,
   WhatsApp, textos, servicios) — el sitio completo lee de ahí.
 
@@ -104,9 +106,10 @@ Guía de uso en [docs/03-DISENO.md](docs/03-DISENO.md).
 
 ## Control de versiones
 
-Repositorio Git local (rama `main`). El repositorio remoto privado en GitHub
-y el deploy en **Cloudflare Pages** están **pendientes de autorización** (G5) —
-el runbook está en [docs/06-PRODUCCION.md](docs/06-PRODUCCION.md).
+Repositorio Git local (rama `main`) con **respaldo remoto privado en GitHub**
+(`origin/main`, 2026-10-24 — respaldo, no publicado). El **deploy** a **Cloudflare
+Pages** sigue **pendiente de autorización** (G5) — el runbook está en
+[docs/06-PRODUCCION.md](docs/06-PRODUCCION.md).
 
 ## Deploy en Cloudflare Pages (cuando se autorice — puerta G5)
 

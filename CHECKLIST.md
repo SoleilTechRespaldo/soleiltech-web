@@ -4,9 +4,9 @@
 > cada tarea, no al final. Metodología: Checklist Maestro SDLC (19 fases).
 
 - **Proyecto:** SoleilTech — sitio web de ventas
-- **Descripción:** Sitio corporativo para captar clientes de software a medida, apps móviles y sitios web; servicios presenciales (redes, cámaras, infraestructura TI) anunciados como "próximamente".
-- **Stack:** Next.js 16.2.10 + React 19.2.4 + TypeScript 5.9.3 + Tailwind 4.3.2 (detalle en [docs/02-STACK.md](docs/02-STACK.md))
-- **Inicio:** 2026-07-05 (adopción de metodología sobre sitio ya construido) · **Última actualización:** 2026-10-10
+- **Descripción:** Sitio corporativo para captar clientes de software a medida, apps móviles y sitios web. La línea presencial (redes, cámaras, infraestructura TI) está **oculta/parqueada** (no anunciada) hasta iniciar ese trabajo.
+- **Stack:** Next.js 16.5.1 + React 19.2.4 + TypeScript 5.9.3 + Tailwind 4.3.2 (detalle en [docs/02-STACK.md](docs/02-STACK.md))
+- **Inicio:** 2026-07-05 (adopción de metodología sobre sitio ya construido) · **Última actualización:** 2026-12-13
 - **Fase actual:** 17 — Preparación para producción
 
 Estados: ☐ pendiente · 🔄 en desarrollo · ✅ terminado · ➖ no aplica
@@ -17,11 +17,11 @@ Estados: ☐ pendiente · 🔄 en desarrollo · ✅ terminado · ➖ no aplica
 2. ✅ ~~Probar el formulario de punta a punta~~ (2026-07-06: envío real OK + **correo confirmado por el usuario** — llega a la pestaña Promociones; creó la etiqueta "SoleilTech Solicitudes" para marcarlas al tiro).
 3. ✅ ~~Pruebas de la Fase 15~~ (2026-07-07: modo oscuro verificado en las 8 páginas, formulario con datos imperfectos bloqueado correctamente, 404 propia OK, consola limpia, lint limpio, responsive verificado en 375/800/1280).
 4. ✅ ~~Comprar dominio `soleiltech.cl` en NIC Chile~~ (2026-10-07). Titular = Nicolás persona natural (la SpA aún no está constituida; se puede pasar a la empresa con cambio de titular después). Cuenta NIC bajo el Gmail del negocio. **DNS aún sin configurar** (irá en Cloudflare — NIC no ofrece DNS primario). `siteConfig.url` ya apunta a `https://soleiltech.cl`.
-5. ☐ Repo privado en GitHub + **Cloudflare Pages** (hosting decidido — [ADR 2026-10-10](docs/DECISIONES.md)) — en cuenta de la empresa, cuando estén el correo corporativo y la cuenta Cloudflare. Dominio ya comprado ✅.
+5. 🔄 Repo privado en GitHub ✅ (respaldo `origin/main`, 2026-10-24 — privado, no publicado) + **Cloudflare Pages** ☐ (hosting decidido — [ADR 2026-10-10](docs/DECISIONES.md)); el deploy público queda pendiente de la cuenta de empresa + Cloudflare y de la puerta G5. Dominio ya comprado ✅.
 6. ☐ Reemplazar estado vacío de `/proyectos` — usuario está perfeccionando los proyectos antes de publicarlos.
 7. ✅ ~~Decidir destino de las páginas `/preview`~~ (2026-07-06: mostradas al usuario, no le gustaron → **eliminadas**; recuperables desde el historial de Git).
 8. ✅ ~~Confirmar número de WhatsApp~~ (2026-07-06: `+56 9 6508 5810` es el personal y es correcto **por ahora**; comprará un chip de empresa → cambiar en `site-config.ts` cuando llegue).
-9. ☐ **Al tener el RUT de la empresa constituida:** mostrar la razón social `Servicios Informáticos SoleilTech SpA` + RUT (+ comuna Villa Alemana) en el **footer** y en las páginas **/terminos** y **/privacidad**. La marca visible sigue siendo "SoleilTech" (sin SpA). Datos en `site-config.ts`.
+9. ✅ ~~**Al tener el RUT:** mostrar razón social `Servicios Informáticos SoleilTech SpA` + RUT en footer, /terminos y /privacidad~~ (2026-12-06; SpA constituida, RUT 78.572.637-5; datos como fuente única en `site-config.ts`). La marca visible sigue siendo "SoleilTech" (sin SpA). Pendiente opcional: añadir comuna (Villa Alemana).
 
 ## Estado de fases
 
@@ -32,7 +32,7 @@ Estados: ☐ pendiente · 🔄 en desarrollo · ✅ terminado · ➖ no aplica
 | 3 | Diseño visual (design system) | ✅ | 2026-07-05 |
 | 4 | Arquitectura del proyecto | ✅ | 2026-07-05 |
 | 5 | Crear el proyecto local (Git incluido) | ✅ | 2026-07-05 |
-| 6 | Repositorio privado en GitHub | ☐ | postergado por decisión del usuario |
+| 6 | Repositorio privado en GitHub | 🔄 | respaldo privado `origin/main` (2026-10-24); repo en cuenta de empresa pendiente |
 | 7 | Documentación inicial | ✅ | 2026-07-05 |
 | 8 | Checklist general | ✅ | 2026-07-05 |
 | 9 | Diseño UX/UI (mockups) | ✅ | adoptado — sitio ya construido; propuestas `/preview` descartadas 2026-07-06 |
@@ -68,7 +68,7 @@ Estados: ☐ pendiente · 🔄 en desarrollo · ✅ terminado · ➖ no aplica
 - [x] Design system aplicado (tokens en `globals.css`, tema claro/oscuro)
 - [x] Layout general: Header + navegación + Footer + botón WhatsApp flotante
 - [x] Pantalla: Inicio (`/`)
-- [x] Pantalla: Servicios (`/servicios`) — 3 activos + 2 "próximamente"
+- [x] Pantalla: Servicios (`/servicios`) — 3 activos (línea de infraestructura oculta/parqueada en `site-config.ts`)
 - [x] Pantalla: Proyectos (`/proyectos`) — estado vacío honesto
 - [ ] Contenido real del portafolio en `/proyectos`
 - [x] Pantalla: Nosotros (`/nosotros`)
@@ -99,16 +99,17 @@ Estados: ☐ pendiente · 🔄 en desarrollo · ✅ terminado · ➖ no aplica
 - [x] XSS: sin renderizado de contenido de usuario; React escapa por defecto
 - [x] Formulario declara uso de datos y enlaza a `/privacidad`
 - [x] Headers de seguridad + **CSP** (2026-10-10: CSP sin nonces + nosniff, X-Frame-Options DENY, Referrer-Policy, Permissions-Policy, HSTS — en `public/_headers` (Cloudflare) y `next.config.ts` (local); verificados sobre `next start`, sin violaciones de CSP en consola)
-- [x] Dependencias al día (2026-10-10): `npm audit` **producción 0 vulnerabilidades** (Next 16.2.10→16.4.0); quedan 5 high **solo dev** (chain de eslint: braces/micromatch/fast-glob), aceptadas
+- [x] Dependencias: **Next actualizado a 16.5.1** (+ `eslint-config-next` 16.5.1) el 2026-12-13 → `npm audit --omit=dev` = **0 vulnerabilidades de producción** (resuelve la crítica anterior de `next@16.4.0`, ST-DEP-01). ⚠️ Aplicado en el working tree por trabajo en paralelo; **pendiente de commit**. En la auditoría completa quedan avisos **solo-dev** (chain de eslint), aceptados.
+- [x] Anti-spam del formulario: honeypot `botcheck` de Web3Forms (2026-12-06). ⚠️ Mejora recomendada antes de lanzar: **hCaptcha** (plan gratuito) activado como obligatorio en Web3Forms — el honeypot solo no basta (ST-M-01, pendiente de decisión)
 - ➖ Hash de contraseñas, JWT/sesiones, roles, IDOR, SQLi — sin auth ni BD en v1
 - ➖ Rate limiting — lo gestiona Web3Forms en su endpoint
 
 ## Infraestructura
 
 - [x] Variables de entorno (`.env.example` documentado)
-- [ ] Repositorio remoto privado en GitHub (comandos listos abajo)
+- [x] Repositorio remoto privado en GitHub (respaldo `origin/main`, 2026-10-24; no publicado)
 - [ ] Deploy en **Cloudflare Pages** (export estático; pendiente de autorización — puerta G5)
-- [ ] Dominio `soleiltech.cl` comprado (NIC Chile) y configurado
+- [ ] Dominio `soleiltech.cl`: ✅ comprado (NIC Chile, 2026-10-07); DNS/configuración pendiente al desplegar
 - [ ] SSL/HTTPS (automático con Cloudflare al validar el dominio)
 - [ ] Monitoreo básico (uptime + errores) — **plan definido** en [docs/06-PRODUCCION.md](docs/06-PRODUCCION.md) (UptimeRobot + Cloudflare Web Analytics + logs de Pages); se activa el día del deploy
 - ➖ Backups de BD — sin BD; el respaldo del código es Git (remoto pendiente)
