@@ -58,19 +58,22 @@ Candidatos ya avanzados a elegir como "segundo producto" (confirmar estado actua
 | **Mejorador de fotos** | v0.8 usable | No tal cual (local gratis, sin cobro) | Baja | No tiene vía de monetización definida |
 | **MaterialPro** | Desconocido (sin git/handoff) | Posible (cubicación construcción) | ? | Inventariar antes de evaluar |
 
-**Recomendación de Clau (§4):**
-- **Como segundo PRODUCTO para vender (tipo LumenStock, recurrente) → CondoApp.** Es el
-  único con potencial SaaS real y ya está al ~80 %. Esfuerzo: cerrar 3 funciones +
-  arreglos de seguridad (buckets privados + URLs firmadas, CORS) y pasar G5.
-- **Si lo que se busca es un lanzamiento RÁPIDO (caja/impulso) → Jerez Propiedades.**
-  El código está listo; solo falta conectar servicios y datos del cliente. Pero es un
-  **sitio de cliente (servicio)**, no un producto recurrente.
-- **Descartar por ahora:** Centinela (no comercial, ya activo), Mejorador de fotos (sin
-  monetización). **MaterialPro:** inventariar antes de decidir.
+**Decisión de Nicolás (2026-12-13):** se trabajan **dos** en paralelo tras LumenStock:
+- ✅ **admin-condominios** (producto recurrente de gestión de condominios). **Se basa en
+  CondoApp pero con otras funciones y quitando otras** — es un proyecto **distinto y ya
+  existente** (`Proyectos/admin-condominios`), no CondoApp. **CondoApp queda aparcada**
+  ("terminó con un enredo"); se evaluará por separado más adelante.
+- ✅ **Jerez Propiedades** — continuar hasta dejarlo listo (ship de sitio/servicio).
+- **Centinela:** es un **encargo** (Cruz Roja), **no es para vender**; caso aparte, ya
+  activo con Cody. No entra en la cola comercial.
+- **Mejorador de fotos:** aparcado.
+- **MaterialPro:** posible **rehacer** más adelante **quitando funciones innecesarias
+  (p. ej. el "to do")**; se analiza en otra sesión, no ahora.
 
-- [ ] **B1. Decisión de Nicolás:** ¿segundo *producto recurrente* (CondoApp) o *ship rápido* (Jerez)?
+- [x] **B1.** Decidido: admin-condominios (producto) + Jerez Propiedades (ship).
 - [ ] **B2. Contraste de Cody** (tiene contexto de cartera) y reconciliación.
-- [ ] **B3. Conciliar** handoff/checklist/código del elegido y cerrar lo mínimo para lanzar.
+- [ ] **B3. Conciliar** handoff/checklist/código de **admin-condominios** y **Jerez** y cerrar lo mínimo para lanzar.
+- [ ] **B4.** Revisar/terminar **la propia web de SoleilTech** (esta) antes del lote de despliegues.
 
 ### Ideas NUEVAS evaluadas (para más adelante, no ahora)
 - **Reservas/citas (SaaS mensual):** técnica y económicamente **viable y barato** — Cloudflare (gratis generoso) + subdominio de `soleiltech.cl` (sin gastar en dominios) ✓. ⚠️ **Base de datos:** Turso anunció que **se une a Supabase** → su futuro/precio puede cambiar; evaluar usar **Supabase** (que ya usan en CondoApp/MaterialPro) o vigilar la migración. ⚠️ Mercado con competencia (Agendapro, Reservo…): validar diferenciación/demanda antes de construir.
