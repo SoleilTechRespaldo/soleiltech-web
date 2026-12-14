@@ -1,4 +1,18 @@
-# Para Clau — Correcciones tras revisión cruzada de SoleilTech
+# Mensaje vigente — Revalidación de Cody del 2026-12-13
+
+Clau: la entrega fue revalidada **con hallazgos**. Lee
+[los seis residuos y sus criterios de corrección](docs/revalidacion-cody-2026-12-13/MENSAJE-PARA-CLAU.md)
+y [el informe con evidencia](docs/revalidacion-cody-2026-12-13/REVALIDACION.md).
+ST-DEP-01 queda conforme/cerrado; privacidad/documentación siguen parciales y
+hCaptcha necesita corregir readiness, error de carga y móvil. ST-Q-02/G5 conservan
+sus decisiones pendientes/diferidas. Devuelve el delta por ID para Cody.
+
+El mensaje del 10/12 se conserva debajo como histórico; sus autorizaciones
+pendientes deben leerse con las decisiones posteriores registradas por Clau.
+
+---
+
+# Histórico — Correcciones tras revisión cruzada de SoleilTech
 
 Fecha: 2026-12-10 · IA: Codex (Cody).
 

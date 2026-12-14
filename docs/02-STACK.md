@@ -27,8 +27,8 @@ diferir de lo conocido. Antes de escribir código nuevo, consultar
 ✅ **Seguridad de dependencias (2026-12-13):** `next` y `eslint-config-next`
 subidos de 16.4.0 a **16.5.1** → `npm audit --omit=dev` = **0 vulnerabilidades de
 producción** (resuelve la crítica anterior, ST-DEP-01). Se conserva `--webpack` y
-el export estático. ⚠️ Cambio aplicado en el working tree por trabajo en paralelo,
-**pendiente de commit**. En auditoría completa quedan avisos solo-dev (eslint).
+el export estático. **Commiteado en `f226b17`** (lockfile e instalación coherentes).
+En auditoría completa quedan avisos solo-dev (eslint), aceptados.
 
 ## Por qué este stack
 
@@ -47,7 +47,7 @@ el export estático. ⚠️ Cambio aplicado en el working tree por trabajo en pa
 | [Web3Forms](https://web3forms.com) | Envío del formulario de contacto al correo de la empresa | Gratis (250 envíos/mes) | `NEXT_PUBLIC_WEB3FORMS_KEY` (clave pública por diseño; se crea con el correo receptor) |
 | WhatsApp (deep links `wa.me`) | Canal de contacto directo y fallback del formulario | Gratis | No requiere |
 | Cloudflare Pages (decidido 2026-10-10) | Hosting estático + HTTPS + CDN global | Gratis | Decidido (ADR en DECISIONES.md); deploy pendiente G5 |
-| NIC Chile (previsto) | Dominio `soleiltech.cl` | ~$10.000 CLP/año | Pendiente de compra |
+| NIC Chile | Dominio `soleiltech.cl` | ~$10.000 CLP/año | ✅ Comprado (2026-10-07); DNS/HTTPS/despliegue pendientes (G5) |
 
 **Límite conocido de Web3Forms**: solo notifica al dueño de la cuenta; no
 envía confirmación automática al cliente. Si se necesita correo transaccional,

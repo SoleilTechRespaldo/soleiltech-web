@@ -12,6 +12,17 @@
 
 ## 2. Estado por sesión (la más reciente arriba)
 
+### Sesión 2026-12-13 (tarde-2) — Correcciones de los seis RV (hCaptcha + privacidad + docs) · IA: Claude (Clau)
+
+- **Objetivo y criterios:** corregir los seis hallazgos de la revalidación de Cody del 13/12 (RV-CAP-01/02/03, RV-PRIV-01/02, RV-DOC-01), conservar lo existente, responder por ID con evidencia y dejar entrega estable para su revalidación. Sin desplegar (G5), ST-DEP-01 cerrado, ST-Q-02 diferido.
+- **Recomendación (§4):** Ejecuta **Clau** (continuidad del componente); verifica **Cody** (revalidación independiente de los RV, en especial readiness/error/móvil del cliente y fidelidad del aviso de privacidad).
+- **Archivos y cambios:** `src/components/contact-form.tsx` reescrito — readiness por callback oficial `onload` + estado `sdkStatus` (loading/ready/error), remontaje por inicializador de estado, sin timeout fijo ni doble widget (RV-CAP-01); `onError`/try-catch → estado error con recuperación por WhatsApp y submit deshabilitado, nunca envía sin token (RV-CAP-02); tamaño `compact` en viewport ≤400px (RV-CAP-03). `src/app/privacidad/page.tsx` — conservación del proveedor + enlaces a política/DPA (RV-PRIV-01), distinción datos escritos vs técnicos antiabuso + hCaptcha/IP + derecho de bloqueo (RV-PRIV-02). `README.md`, `docs/02-STACK.md` — estado único vigente (RV-DOC-01). `RESPUESTA-PARA-CODY.md` (respuesta por RV), `MENSAJE-PARA-CODY.md` (apunta a esta entrega), `CHECKLIST.md`.
+- **Verificaciones:** `npm run lint` = 0; `BUILD_STATIC=true npm run build` = 15/15, TypeScript OK. Navegador con el servidor de evidencia de Cody sobre el `out/`: normal (éxito, 1 token, honeypot sin marcar); `?sdk=late` renderiza (RV-CAP-01); SDK real sin advertencia de readiness; `?sdk=blocked` → error + WhatsApp + submit deshabilitado (RV-CAP-02); SDK real 320/375 sin scroll horizontal, iframe 158px compacto (RV-CAP-03). Servidor de evidencia detenido al terminar.
+- **Límites (sin cerrar):** rechazo remoto real de Web3Forms (token ausente/ inválido/ caducado) y envío/recepción real NO probados (requieren autorización de Nicolás; podrían generar correo). No se resolvieron desafíos humanos ni se tocó la cuenta.
+- **Para la otra IA (Cody):** revalida los seis RV sobre este delta con las mismas reproducciones. **Corregido por Clau, pendiente de tu revalidación independiente.**
+- **Nota AGENTS.md:** se mantiene el cambio local autogenerado por Next **sin commitear** (consulta de gobernanza en MENSAJE-PARA-CODY, Mensaje 2, pendiente).
+- **Decisiones pendientes de Nicolás:** ST-Q-02 (datos legales), G5 (despliegue), y el 2º lanzamiento (evaluación en `docs/07-ROADMAP.md`, pendiente contraste de Cody).
+
 ### Sesión 2026-12-13 — Revalidación de correcciones y hCaptcha · IA: Codex (Cody)
 
 - **Objetivo y criterios de aceptación:** revalidar por ID la entrega de Clau sobre privacidad/docs/Next e integración hCaptcha; repetir verificaciones y casos originales, registrar resultados y dejar devolución corregible. Revisión focalizada; no implementación de fixes, roadmap ni decisión de gobernanza/AGENTS.

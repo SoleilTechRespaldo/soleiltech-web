@@ -20,10 +20,12 @@ export default function PrivacidadPage() {
       <div className="mt-8 flex flex-col gap-6 text-sm leading-relaxed text-muted-foreground">
         <p>
           Esta página describe cómo {siteConfig.name} trata la información
-          que entregas a través del formulario de contacto de este sitio.
-          Solo tratamos los datos que nos entregas voluntariamente al
-          escribirnos; este sitio no usa cookies de seguimiento ni rastrea tu
-          navegación.
+          relacionada con el formulario de contacto de este sitio. Tratamos dos
+          tipos de datos: (1) los que nos entregas voluntariamente al escribirnos
+          (los campos del formulario) y (2) datos técnicos mínimos que genera la
+          verificación de seguridad anti-spam y el envío del formulario,
+          detallados más abajo. Este sitio no usa cookies de seguimiento ni
+          rastrea tu navegación con fines publicitarios.
         </p>
         <p>
           <strong className="text-foreground">Responsable de los datos:</strong>{" "}
@@ -58,15 +60,57 @@ export default function PrivacidadPage() {
         </p>
         <p>
           <strong className="text-foreground">Cómo y con quién se procesa:</strong>{" "}
-          el envío se procesa a través de Web3Forms (web3forms.com), un
-          servicio de terceros que actúa como encargado: recibe los datos del
+          el envío se procesa a través de Web3Forms (operado por Web3Creative),
+          un servicio de terceros que actúa como encargado: recibe los datos del
           formulario y los reenvía por correo electrónico a {siteConfig.name}.
-          Web3Forms es un proveedor con infraestructura fuera de Chile, por lo
-          que el envío implica una transferencia internacional de tus datos a
-          dicho proveedor, sujeta a su propia política de privacidad (disponible
-          en web3forms.com). Este sitio no mantiene una base de datos propia con
-          tus datos: una vez enviado, tu mensaje queda en la casilla de correo
-          de {siteConfig.name}.
+          Es un proveedor con infraestructura fuera de Chile, por lo que el envío
+          implica una transferencia internacional de tus datos, sujeta a su{" "}
+          <a
+            href="https://web3forms.com/privacy"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-primary hover:underline"
+          >
+            política de privacidad
+          </a>{" "}
+          y a su{" "}
+          <a
+            href="https://web3forms.com/dpa"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-primary hover:underline"
+          >
+            acuerdo de tratamiento de datos (DPA)
+          </a>
+          . Según esas fuentes publicadas por el proveedor, Web3Forms puede
+          conservar los envíos en su plataforma por un máximo de hasta tres años
+          (es el plazo del proveedor, no un plazo propio de {siteConfig.name}) y
+          puede apoyarse en subencargados. Este sitio no mantiene una base de
+          datos propia: una vez enviado, tu mensaje queda en la casilla de correo
+          de {siteConfig.name} y, según su política, en la plataforma del
+          proveedor.
+        </p>
+        <p>
+          <strong className="text-foreground">
+            Verificación anti-spam (hCaptcha) y datos técnicos:
+          </strong>{" "}
+          para proteger el formulario del spam y el abuso automatizado, antes de
+          enviar se carga hCaptcha (servicio de Intuition Machines, Inc.). Para
+          distinguir personas de robots, hCaptcha puede procesar datos técnicos
+          de tu dispositivo y navegación (por ejemplo, dirección IP y señales del
+          navegador), conforme a su{" "}
+          <a
+            href="https://www.hcaptcha.com/privacy"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-primary hover:underline"
+          >
+            política de privacidad
+          </a>
+          . Usamos hCaptcha únicamente con fines de seguridad anti-abuso en este
+          sitio, no para publicidad. Además, por configuración de Web3Forms, los
+          correos de notificación que recibimos incluyen la dirección IP desde la
+          que se envió el formulario.
         </p>
         <p>
           <strong className="text-foreground">Por cuánto tiempo:</strong>{" "}
@@ -77,8 +121,8 @@ export default function PrivacidadPage() {
         <p>
           <strong className="text-foreground">Tus derechos:</strong> conforme a
           la legislación chilena de protección de datos personales, puedes
-          solicitar el acceso, la rectificación, la cancelación (eliminación) y
-          la oposición al tratamiento de tus datos escribiendo a{" "}
+          solicitar el acceso, la rectificación, la cancelación (eliminación), la
+          oposición y el bloqueo del tratamiento de tus datos escribiendo a{" "}
           <a href={`mailto:${siteConfig.email}`} className="text-primary hover:underline">
             {siteConfig.email}
           </a>

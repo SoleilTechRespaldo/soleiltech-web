@@ -1,0 +1,168 @@
+{
+  "date": "2026-12-13",
+  "method": "Observaciones de cua_repl; SDK/POST simulados en 48763; SDK real y POST interceptado en 48764",
+  "cases": [
+    {
+      "name": "required-empty",
+      "passed": true
+    },
+    {
+      "name": "missing-token",
+      "passed": true
+    },
+    {
+      "name": "expired-token",
+      "passed": true
+    },
+    {
+      "name": "loading",
+      "passed": true
+    },
+    {
+      "name": "success",
+      "passed": true
+    },
+    {
+      "name": "spa-remount",
+      "passed": true
+    },
+    {
+      "name": "error-rate",
+      "passed": true
+    },
+    {
+      "name": "requires-new-token-after-rate",
+      "passed": true
+    },
+    {
+      "name": "error-network",
+      "passed": true
+    },
+    {
+      "name": "requires-new-token-after-network",
+      "passed": true
+    },
+    {
+      "name": "error-json",
+      "passed": true
+    },
+    {
+      "name": "requires-new-token-after-json",
+      "passed": true
+    },
+    {
+      "name": "error-invalid",
+      "passed": true
+    },
+    {
+      "name": "requires-new-token-after-invalid",
+      "passed": true
+    },
+    {
+      "name": "late-sdk",
+      "passed": false
+    },
+    {
+      "name": "blocked-sdk",
+      "passed": false
+    }
+  ],
+  "realSdkWarning": "[hCaptcha] should not render before js api is fully loaded. `render=explicit` should be used in combination with `onload`.",
+  "lateSdk": {
+    "lastReady": "2026-12-13T21:43:21.077Z",
+    "lastRenderBeforeCase": "2026-12-13T21:43:03.698Z",
+    "widget": false,
+    "captchaNotice": true
+  },
+  "mobile": [
+    {
+      "requestedWidth": 375,
+      "real": {
+        "client": 360,
+        "scroll": 368,
+        "form": 302
+      },
+      "sdkBlocked": {
+        "client": 360,
+        "scroll": 360,
+        "form": 278
+      }
+    },
+    {
+      "requestedWidth": 320,
+      "real": {
+        "client": 305,
+        "scroll": 368,
+        "form": 302
+      },
+      "sdkBlocked": {
+        "client": 305,
+        "scroll": 305,
+        "form": 223
+      }
+    }
+  ],
+  "routes": [
+    {
+      "route": "/",
+      "h1": true,
+      "identity": true,
+      "themeToggle": true
+    },
+    {
+      "route": "/servicios",
+      "h1": true,
+      "identity": true,
+      "themeToggle": true
+    },
+    {
+      "route": "/proyectos",
+      "h1": true,
+      "identity": true,
+      "themeToggle": true
+    },
+    {
+      "route": "/nosotros",
+      "h1": true,
+      "identity": true,
+      "themeToggle": true
+    },
+    {
+      "route": "/contacto",
+      "h1": true,
+      "identity": true,
+      "themeToggle": true
+    },
+    {
+      "route": "/privacidad",
+      "h1": true,
+      "identity": true,
+      "themeToggle": true
+    },
+    {
+      "route": "/terminos",
+      "h1": true,
+      "identity": true,
+      "themeToggle": true
+    },
+    {
+      "route": "/lumenstock",
+      "h1": true,
+      "identity": true,
+      "themeToggle": true
+    },
+    {
+      "route": "/lumenstock/comprar",
+      "h1": true,
+      "identity": true,
+      "themeToggle": true
+    }
+  ],
+  "keyboard": {
+    "from": "name",
+    "press": "Tab",
+    "to": "company"
+  },
+  "realCaptchaSolved": false,
+  "realEmailSent": false
+}

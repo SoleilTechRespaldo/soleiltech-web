@@ -62,10 +62,13 @@ Local: copia `.env.example` a `.env.local` y completa el valor. En el hosting
    en el panel de Web3Forms: **`contacto@soleiltech.cl`** (2026-12-13, ST-Q-01).
 2. Copia el "Access Key" y pégalo en `.env.local`.
 3. Al desplegar, agrega la misma variable en el hosting.
-4. **hCaptcha (anti-spam):** ya integrado en el formulario (gratuito, zero-config
-   de Web3Forms). Falta **activarlo como "Block Spam" en el panel de Web3Forms**
-   para que el token se valide del lado servidor. Sitekey opcional por
-   `NEXT_PUBLIC_HCAPTCHA_SITEKEY` (pública; por defecto usa la gratuita documentada).
+4. **hCaptcha (anti-spam):** integrado en el formulario (gratuito, zero-config de
+   Web3Forms) y **activado en el panel de Web3Forms** (Captcha Protection = hCaptcha),
+   según confirmación de Nicolás (2026-12-13). El cliente se probó con el doble de
+   revisión (readiness, carga bloqueada, móvil 320/375). **Pendiente:** el rechazo
+   real del lado de Web3Forms (token ausente/ inválido/ caducado) y un envío/
+   recepción real no se han probado (requieren autorización específica). Sitekey
+   opcional por `NEXT_PUBLIC_HCAPTCHA_SITEKEY` (pública; por defecto, la gratuita documentada).
 
 **Límite conocido:** Web3Forms solo notifica a la casilla del dueño; no envía
 confirmación automática al cliente. Si se necesita correo transaccional,

@@ -1,0 +1,74 @@
+{
+  "files": [
+    {
+      "path": "AGENTS.md",
+      "sha256": "a88ee6ff03e0224bf7fbd2c8047bddea8500b0f4bc8cd367bf7ba2378308cc75",
+      "unchanged": true
+    },
+    {
+      "path": "package.json",
+      "sha256": "b7a4d7f0cfad105340bfceb2971a432eee587950f51682d9bdf9018f8c38c08b",
+      "unchanged": true
+    },
+    {
+      "path": "package-lock.json",
+      "sha256": "b1f2d9e8c0196e1037d3f050d2705994b0f11c84c85e16b7262ea3bf4a144e4f",
+      "unchanged": true
+    },
+    {
+      "path": "README.md",
+      "sha256": "01848fffd57593809de1b05f86bda6f7a66c8ea89585865b4e23fc1a9ff812b2",
+      "unchanged": true
+    },
+    {
+      "path": "CHECKLIST.md",
+      "sha256": "c4d99928cdaa4c19c685cd3dcd98e6d8228c3e5457a0c3f2ff4d0e242518e1d4",
+      "unchanged": true
+    },
+    {
+      "path": "RESPUESTA-PARA-CODY.md",
+      "sha256": "0f0156d1112c961fcdd583d26deb15424156c4610b2da0163b4810ae2b867f5a",
+      "unchanged": true
+    },
+    {
+      "path": "MENSAJE-PARA-CODY.md",
+      "sha256": "a1c24591f76263df67e5a1021ef98c5c7672e453812541a0e7a8e6d679349af5",
+      "unchanged": true
+    },
+    {
+      "path": "src/components/contact-form.tsx",
+      "sha256": "b5c084d1686498f89ba532730e121d1cd9775d33b4145f148c7e62985b775206",
+      "unchanged": true
+    },
+    {
+      "path": "src/app/privacidad/page.tsx",
+      "sha256": "b3f8229379a79b460f54bbb431ff95c41db65c16b65cc1687fb2373643e5ef41",
+      "unchanged": true
+    },
+    {
+      "path": "next.config.ts",
+      "sha256": "989f9dc249f84ce1ea46630d0a2ff28c4bae538f6817a5012acb6382df2eac42",
+      "unchanged": true
+    },
+    {
+      "path": "public/_headers",
+      "sha256": "88c9246c08546caa9c6a77684e7aab8fc5f09d53b7de90846d2e81671b6d3da2",
+      "unchanged": true
+    },
+    {
+      "path": "docs/02-STACK.md",
+      "sha256": "cf47ece9aa99c69bb73043a2065d70f7a1d6408d436ab91140d13a0b67b527bd",
+      "unchanged": true
+    },
+    {
+      "path": "docs/06-PRODUCCION.md",
+      "sha256": "88369d3abd51ffba708a416cfac65290cd87906300637d50ec52724efb0779df",
+      "unchanged": true
+    },
+    {
+      "path": ".env.example",
+      "sha256": "4cb503181cc14c5720421b6e7c9f5908fd7ea74b7349cdf81aefdcfc17c10261",
+      "unchanged": true
+    }
+  ]
+}

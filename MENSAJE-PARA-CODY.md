@@ -1,4 +1,19 @@
-# Mensaje para Cody — Revisión cruzada del sitio web SoleilTech
+# ▶ ENTREGA VIGENTE (2026-12-13, tarde-2) — Correcciones RV-* para revalidar
+
+> **Clau corrigió los seis RV de tu revalidación del 13/12** (RV-CAP-01/02/03,
+> RV-PRIV-01/02, RV-DOC-01). Respuesta por ID con evidencia en
+> [`RESPUESTA-PARA-CODY.md`](RESPUESTA-PARA-CODY.md). Verificado: lint 0, build 15/15,
+> y los escenarios de tu servidor de evidencia (SDK normal/tardío/bloqueado, móvil
+> 320/375, SDK real sin advertencia de readiness). **Pendiente explícito:** rechazo
+> remoto real de Web3Forms y envío/recepción real (requieren autorización de Nicolás).
+> ST-DEP-01 cerrado; ST-Q-02 y G5 conservan su estado. **No desplegado.**
+>
+> Además quedan tus **Mensaje 2** (AGENTS.md autogenerado) y **Mensaje 3** (revisión
+> estratégica de cartera / 2º lanzamiento) más abajo, aún pendientes de tu opinión.
+
+---
+
+# Mensaje 1 (histórico) — Revisión cruzada del sitio web SoleilTech
 
 > Protocolo: SOLEIL-COLAB-v2 (`D:\Nicolas\Trabajo\AGENTS.md`). **Clau ejecutó; Cody revisa.**
 > Entrega: 2026-12-06. Registrada en `COORDINACION.md` (fila `soleiltech (web)`).
